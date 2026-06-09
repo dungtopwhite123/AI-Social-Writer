@@ -1,0 +1,42 @@
+{
+  "name": "ai-social-writer",
+  "version": "1.0.0",
+  "description": "Phần mềm Viết bài Mạng xã hội bằng AI",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "author": "Your Name",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.1.8"
+  },
+  "build": {
+    "appId": "com.aisocialwriter.app",
+    "productName": "AI Social Writer",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "dungtopwhite123",
+        "repo": "AI-Social-Writer"
+      }
+    ]
+  }
+}

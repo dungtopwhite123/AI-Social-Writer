@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Social Writer - Phần mềm Viết bài Mạng xã hội</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Auto Update Banner (Electron) -->
+        <div id="update-banner" class="update-banner hidden">
+            <div class="update-info">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+                <span id="update-message">Đang kiểm tra cập nhật...</span>
+            </div>
+            <div class="update-actions">
+                <button id="btn-restart-app" class="btn btn-primary hidden" style="padding: 4px 12px; font-size: 0.8rem;">Cài đặt bản mới ngay</button>
+                <button id="btn-close-update" class="btn-close-modal" style="font-size: 1.2rem; margin-left: 10px;">&times;</button>
+            </div>
+        </div>
+
+        <!-- Sidebar / Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                    <h1>AI Social Writer</h1>
+                    <p class="subtitle">Trình tạo nội dung MXH chuyên nghiệp</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button id="btn-open-settings" class="btn btn-secondary">
+                    <i class="fa-solid fa-gear"></i> Cấu hình API AI
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-workspace">
+            <!-- Left Panel: The 9 Sections Form -->
+            <section class="panel-input" id="input-section-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-sliders"></i> Cấu hình bài viết</h2>
+                    <span class="badge badge-purple">9 Section Chuyên Sâu</span>
+                </div>
+                
+                <form id="writer-form" class="form-scrollable">
+                    <!-- Section 1: Vai trò -->
+                    <div class="form-section" id="section-role">
+                        <div class="section-title-wrap">
+                            <span class="section-num">1</span>
+                            <h3>Vai trò (Persona)</h3>
+                        </div>
+                        <p class="section-desc">Chọn phong cách và định hướng kỹ năng của người viết bài</p>
+                        <div class="role-grid">
+                            <label class="role-card active">
+                                <input type="radio" name="role" value="Social Copywriter" checked>
+                                <span class="role-icon"><i class="fa-solid fa-pen-nib"></i></span>
+                                <span class="role-name">Social Copywriter</span>
+                                <span class="role-meta">Tập trung caption, tương tác & kể chuyện</span>
+                            </label>
+                            
+                            <label class="role-card">
+                                <input type="radio" name="role" value="Community Manager">
+                                <span class="role-icon"><i class="fa-solid fa-users"></i></span>
+                                <span class="role-name">Community Manager</span>
+                                <span class="role-meta">Gần gũi, thảo luận & gắn kết cộng đồng</span>
+                            </label>
+                            
+                            <label class="role-card">
+                                <input type="radio" name="role" value="Brand Storyteller">
+                                <span class="role-icon"><i class="fa-solid fa-book-open"></i></span>
+                                <span class="role-name">Brand Storyteller</span>
+                                <span class="role-meta">Kể chuyện thương hiệu & định vị giá trị</span>
+                            </label>
+                            
+                            <label class="role-card">
+                                <input type="radio" name="role" value="Direct Response Copywriter">
+                                <span class="role-icon"><i class="fa-solid fa-comments-dollar"></i></span>
+                                <span class="role-name">Direct Response</span>
+                                <span class="role-meta">Tập trung chuyển đổi & bán hàng nhanh</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Nền tảng -->
+                    <div class="form-section" id="section-platform">
+                        <div class="section-title-wrap">
+                            <span class="section-num">2</span>
+                            <h3>Nền tảng đăng bài</h3>
+                        </div>
+                        <p class="section-desc">Chọn nền tảng để hiển thị gợi ý đặc thù & giao diện live mockup tương ứng</p>
+                        <div class="platform-selector">
+                            <button type="button" class="btn-platform active" data-platform="facebook" data-color="#1877F2">
+                                <i class="fa-brands fa-facebook"></i> Facebook
+                            </button>
+                            <button type="button" class="btn-platform" data-platform="instagram" data-color="#E1306C">
+                                <i class="fa-brands fa-instagram"></i> Instagram
+                            </button>
+                            <button type="button" class="btn-platform" data-platform="tiktok" data-color="#000000">
+                                <i class="fa-brands fa-tiktok"></i> TikTok
+                            </button>
+                            <button type="button" class="btn-platform" data-platform="linkedin" data-color="#0A66C2">
+                                <i class="fa-brands fa-linkedin"></i> LinkedIn
+                            </button>
+                            <button type="button" class="btn-platform" data-platform="x" data-color="#1DA1F2">
+                                <i class="fa-brands fa-x-twitter"></i> X (Twitter)
+                            </button>
+                            <button type="button" class="btn-platform" data-platform="ytshorts" data-color="#FF0000">
+                                <i class="fa-brands fa-youtube"></i> YT Shorts
+                            </button>
+                            <button type="button" class="btn-platform" data-platform="threads" data-color="#262626">
+                                <i class="fa-solid fa-at"></i> Threads
+                            </button>
+                        </div>
+                        
+                        <!-- Dynamic Platform Tips Box -->
+                        <div class="platform-tips-box" id="platform-tips">
+                            <div class="tips-header">
+                                <i class="fa-solid fa-circle-info"></i>
+                                <span>Gợi ý đặc thù nền tảng (Facebook)</span>
+                            </div>
+                            <p class="tips-content" id="tips-text">
+                                Dưới 3000 ký tự. Ưu tiên 3 dòng đầu cực kỳ thu hút vì Facebook sẽ ẩn phần sau. Định dạng giãn dòng rộng rãi, chèn emoji tăng tính trực quan. Khuyến khích chèn CTA cuối bài viết.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Mục tiêu bài viết -->
+                    <div class="form-section" id="section-goal">
+                        <div class="section-title-wrap">
+                            <span class="section-num">3</span>
+                            <h3>Mục tiêu nội dung</h3>
+                        </div>
+                        <p class="section-desc">Chọn mục tiêu chính mà bài viết cần đạt được (Có thể chọn nhiều)</p>
+                        <div class="badge-selector" id="goal-selector">
+                            <span class="badge-choice active" data-value="Tăng tương tác (Engagement)"><i class="fa-regular fa-thumbs-up"></i> Tăng tương tác</span>
+                            <span class="badge-choice" data-value="Lan tỏa (Viral)"><i class="fa-solid fa-share-nodes"></i> Viral / Lan tỏa</span>
+                            <span class="badge-choice" data-value="Bán hàng (Sales / Conversion)"><i class="fa-solid fa-cart-shopping"></i> Bán hàng</span>
+                            <span class="badge-choice" data-value="Xây dựng lòng tin (Build Trust)"><i class="fa-solid fa-shield-halved"></i> Xây dựng lòng tin</span>
+                            <span class="badge-choice" data-value="Tăng truy cập (Traffic)"><i class="fa-solid fa-arrow-trend-up"></i> Tăng traffic</span>
+                            <span class="badge-choice" data-value="Giáo dục khách hàng (Educate)"><i class="fa-solid fa-graduation-cap"></i> Giáo dục khách hàng</span>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Loại nội dung & Định dạng -->
+                    <div class="form-section" id="section-format">
+                        <div class="section-title-wrap">
+                            <span class="section-num">4</span>
+                            <h3>Loại nội dung & Định dạng</h3>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group flex-2">
+                                <label for="input-format-type">Định dạng nội dung</label>
+                                <select id="input-format-type" class="form-control">
+                                    <option value="Caption hình ảnh">Caption hình ảnh / Post ngắn</option>
+                                    <option value="Script Video ngắn / Reels / TikTok">Script Video ngắn (Reels, TikTok, Shorts)</option>
+                                    <option value="Bài viết định dạng Carousel / Slide">Bài viết dạng Carousel (Slide ảnh)</option>
+                                    <option value="Bài viết quảng cáo (Ad Copy)">Bài viết quảng cáo bán hàng (Ad Copy)</option>
+                                    <option value="Dạng chuỗi bài Threads / Twitter Thread">Chuỗi bài (Thread / Twitter Thread)</option>
+                                    <option value="Bài viết chia sẻ kiến thức sâu (Long-form/Mini-blog)">Bài viết chia sẻ sâu (Long-form / Mini-blog)</option>
+                                    <option value="Story ngắn (Hàng ngày)">Story ngắn</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group flex-1">
+                                <label for="input-quantity">Số lượng bài</label>
+                                <div class="qty-control">
+                                    <input type="number" id="input-quantity" min="1" max="10" value="1" class="form-control">
+                                    <span class="qty-unit">bài</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Độ dài Caption đề xuất</label>
+                            <div class="radio-tab-group">
+                                <label class="radio-tab">
+                                    <input type="radio" name="caption-length" value="Ngắn (dưới 150 từ)" checked>
+                                    <span>Ngắn (<150 từ)</span>
+                                </label>
+                                <label class="radio-tab">
+                                    <input type="radio" name="caption-length" value="Vừa (150 - 400 từ)">
+                                    <span>Vừa (150-400 từ)</span>
+                                </label>
+                                <label class="radio-tab">
+                                    <input type="radio" name="caption-length" value="Dài (trên 400 từ)">
+                                    <span>Dài (>400 từ)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Ngành hàng & Sản phẩm -->
+                    <div class="form-section" id="section-niche">
+                        <div class="section-title-wrap">
+                            <span class="section-num">5</span>
+                            <h3>Ngành hàng & Sản phẩm</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-product">Thông tin sản phẩm/dịch vụ của bạn</label>
+                            <textarea id="input-product" rows="3" class="form-control" placeholder="Ví dụ: Khóa học Tiếng Anh Giao Tiếp Online cho người bận rộn. Học qua case study thực tế 1-1, cam kết giao tiếp trôi chảy sau 3 tháng..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Section 6: Đối tượng & Giọng điệu -->
+                    <div class="form-section" id="section-audience">
+                        <div class="section-title-wrap">
+                            <span class="section-num">6</span>
+                            <h3>Đối tượng & Giọng điệu</h3>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="input-painpoint">Nỗi đau (Pain point) & Insight khách hàng mục tiêu</label>
+                            <textarea id="input-painpoint" rows="3" class="form-control" placeholder="Ví dụ: Rất sợ nói tiếng Anh trước đám đông, không có thời gian học cố định, đã học nhiều nơi nhưng vẫn quên từ vựng..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Giọng điệu truyền tải (Tone & Mood)</label>
+                            <div class="badge-selector" id="tone-selector">
+                                <span class="badge-choice active" data-value="Hài hước, dí dỏm"><i class="fa-regular fa-face-laugh-beam"></i> Hài hước</span>
+                                <span class="badge-choice" data-value="Chuyên nghiệp, uy tín"><i class="fa-solid fa-briefcase"></i> Chuyên nghiệp</span>
+                                <span class="badge-choice" data-value="Đồng cảm, chia sẻ"><i class="fa-solid fa-heart"></i> Đồng cảm</span>
+                                <span class="badge-choice" data-value="Trực diện, thẳng thắn"><i class="fa-solid fa-bolt"></i> Trực diện</span>
+                                <span class="badge-choice" data-value="Truyền cảm hứng, động lực"><i class="fa-solid fa-fire"></i> Truyền cảm hứng</span>
+                                <span class="badge-choice" data-value="Sang trọng, cao cấp"><i class="fa-solid fa-crown"></i> Sang trọng</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 7: Hook & Cấu trúc -->
+                    <div class="form-section" id="section-hook">
+                        <div class="section-title-wrap">
+                            <span class="section-num">7</span>
+                            <h3>Hook & Cấu trúc bài</h3>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="input-hook">Kiểu Hook mở đầu</label>
+                                <select id="input-hook" class="form-control">
+                                    <option value="Đặt câu hỏi gây tò mò / nhức nhối">Đặt câu hỏi gây tò mò</option>
+                                    <option value="Đưa ra số liệu / Sự thật giật mình">Số liệu/Sự thật giật mình</option>
+                                    <option value="Đi thẳng vào nỗi đau lớn nhất">Đánh thẳng nỗi đau</option>
+                                    <option value="Tạo ra một nghịch lý / Ý kiến trái chiều">Nêu nghịch lý / Trái chiều</option>
+                                    <option value="Mở đầu bằng lời hứa / Kết quả mong ước">Lời hứa / Kết quả mơ ước</option>
+                                    <option value="Kể câu chuyện ngắn kịch tính">Bắt đầu bằng câu chuyện</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group flex-1">
+                                <label for="input-cta">Lời kêu gọi (CTA) cuối bài</label>
+                                <select id="input-cta" class="form-control">
+                                    <option value="Bình luận dưới bài viết này">Bình luận dưới bài viết</option>
+                                    <option value="Click vào đường link ở Bio / Profile">Click link trên Bio</option>
+                                    <option value="Nhắn tin ngay (Inbox) để nhận tư vấn/quà tặng">Nhắn tin (Inbox) tư vấn</option>
+                                    <option value="Chia sẻ / Lưu lại bài viết nếu thấy hữu ích">Chia sẻ / Lưu lại bài viết</option>
+                                    <option value="Đăng ký trải nghiệm ngay hôm nay">Đăng ký trải nghiệm</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-hashtag">Chiến lược Hashtags</label>
+                            <input type="text" id="input-hashtag" class="form-control" placeholder="Ví dụ: #tienganhchonguoibando, #tienganhonline, #studyenglish" value="#tienganhonline, #tienganhgiaotiep">
+                            <small class="form-help">Ngăn cách các hashtag bằng dấu phẩy</small>
+                        </div>
+                    </div>
+
+                    <!-- Section 8: Bối cảnh & Yêu cầu đặc biệt -->
+                    <div class="form-section" id="section-context">
+                        <div class="section-title-wrap">
+                            <span class="section-num">8</span>
+                            <h3>Bối cảnh & Yêu cầu đặc biệt</h3>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group flex-1">
+                                <label for="input-occasion">Dịp / Sự kiện / Hot Trend</label>
+                                <input type="text" id="input-occasion" class="form-control" placeholder="Ví dụ: Mùa tựu trường, Flash Sale giữa tháng, Black Friday...">
+                            </div>
+                            
+                            <div class="form-group flex-1">
+                                <label for="input-emotion">Cảm xúc muốn khơi gợi</label>
+                                <select id="input-emotion" class="form-control">
+                                    <option value="Tò mò, khao khát khám phá">Tò mò, khao khát</option>
+                                    <option value="Gấp gáp, sợ bỏ lỡ (FOMO)">Gấp gáp, sợ bỏ lỡ (FOMO)</option>
+                                    <option value="Yên tâm, tin tưởng tuyệt đối">Yên tâm, tin tưởng</option>
+                                    <option value="Hào hứng, phấn chấn">Hào hứng, phấn chấn</option>
+                                    <option value="Cảm động, kết nối sâu sắc">Cảm động, kết nối sâu</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="input-special">Yêu cầu đặc biệt khác (nếu có)</label>
+                            <input type="text" id="input-special" class="form-control" placeholder="Ví dụ: Sử dụng nhiều emoji liên quan đến học tập, không viết tắt, chèn số Hotline 0987.xxx...">
+                        </div>
+                    </div>
+
+                    <!-- Section 9: Nội dung tham khảo -->
+                    <div class="form-section" id="section-reference">
+                        <div class="section-title-wrap">
+                            <span class="section-num">9</span>
+                            <h3>Tài liệu & Phong cách tham khảo</h3>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-reference">Dán liên kết (Link) hoặc mô tả phong cách bạn muốn học theo</label>
+                            <textarea id="input-reference" rows="2" class="form-control" placeholder="Ví dụ: Viết ngắn gọn xúc tích kiểu KOL X, hoặc tham khảo cấu trúc bài ở link facebook.com/..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Form Action buttons -->
+                    <div class="form-actions-sticky">
+                        <button type="button" id="btn-copy-prompt" class="btn btn-secondary flex-1">
+                            <i class="fa-regular fa-copy"></i> Sao chép Prompt
+                        </button>
+                        <button type="submit" id="btn-generate" class="btn btn-primary flex-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> AI Viết bài Ngay
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Panel: Output & Live Mockup -->
+            <section class="panel-output" id="output-section-panel">
+                <!-- Toggles for Output Views -->
+                <div class="output-tabs">
+                    <button class="tab-btn active" data-tab="tab-editor">
+                        <i class="fa-regular fa-file-lines"></i> Bài viết chi tiết
+                    </button>
+                    <button class="tab-btn" data-tab="tab-mockup">
+                        <i class="fa-solid fa-mobile-screen-button"></i> Live Mockup
+                    </button>
+                    <button class="tab-btn" data-tab="tab-history">
+                        <i class="fa-solid fa-history"></i> Lịch sử & Nháp (<span id="history-count">0</span>)
+                    </button>
+                </div>
+
+                <!-- Tab 1: AI Editor Output -->
+                <div class="tab-content active" id="tab-editor">
+                    <div class="editor-container">
+                        <div class="editor-header">
+                            <span class="status-indicator" id="generation-status">
+                                <span class="status-dot green"></span> Sẵn sàng tạo
+                            </span>
+                            <div class="editor-actions">
+                                <button id="btn-edit-text" class="editor-btn" title="Chỉnh sửa trực tiếp">
+                                    <i class="fa-regular fa-edit"></i> Chỉnh sửa
+                                </button>
+                                <button id="btn-copy-output" class="editor-btn" title="Sao chép nội dung">
+                                    <i class="fa-regular fa-copy"></i> Sao chép
+                                </button>
+                                <button id="btn-download-txt" class="editor-btn" title="Tải file text .txt">
+                                    <i class="fa-solid fa-download"></i> Tải về
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Main text display area -->
+                        <div class="editor-body">
+                            <!-- Simulated Generation Steps (Hidden by default) -->
+                            <div id="simulated-terminal" class="terminal-logs hidden">
+                                <div class="terminal-header">
+                                    <span class="term-dot red"></span>
+                                    <span class="term-dot yellow"></span>
+                                    <span class="term-dot green"></span>
+                                    <span class="term-title">AI Copywriting Engine v1.0</span>
+                                </div>
+                                <div class="terminal-body" id="terminal-text">
+                                    <!-- Logs are outputted dynamically via JS -->
+                                </div>
+                            </div>
+                            
+                            <div id="editor-output-content" class="output-rich-text" contenteditable="false">
+                                <h3>Hướng dẫn sử dụng phần mềm AI Social Writer:</h3>
+                                <p>1. <strong>Cấu hình thông tin:</strong> Hãy điền đầy đủ thông tin vào <strong>9 Section</strong> ở bảng bên trái.</p>
+                                <p>2. <strong>Cài đặt AI:</strong> Nhấp vào nút <strong>"Cấu hình API AI"</strong> ở phía trên góc phải để nhập mã API Key (Gemini hoặc OpenAI). Nếu không có, bạn vẫn có thể dùng nút <strong>"Sao chép Prompt"</strong> để lấy prompt đưa lên ChatGPT/Gemini miễn phí.</p>
+                                <p>3. <strong>Tạo bài viết:</strong> Nhấp <strong>"AI Viết bài Ngay"</strong> và chờ trong giây lát. Kết quả sẽ hiện ra ở đây dưới dạng văn bản và có thể xem giả lập thực tế ở tab <strong>"Live Mockup"</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Live Mockup Panel -->
+                <div class="tab-content" id="tab-mockup">
+                    <div class="mockup-frame">
+                        <div class="mockup-phone-chrome">
+                            <div class="phone-speaker"></div>
+                            <div class="phone-camera"></div>
+                        </div>
+                        
+                        <div class="mockup-scroll-container">
+                            <!-- Mockup Header Selector (inside the mobile screen) -->
+                            <div class="mockup-platform-header">
+                                <span id="mockup-active-platform-name">Facebook Post</span>
+                                <i class="fa-solid fa-ellipsis-h"></i>
+                            </div>
+
+                            <!-- Dynamic Mockup Cards (render target for app.js) -->
+                            <div class="mockup-render-area" id="mockup-card-container">
+                                <!-- Default Platform Placeholder (Facebook style) -->
+                                <div class="mockup-card fb-style" id="fb-mockup">
+                                    <div class="card-header">
+                                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60" class="profile-img" alt="Avatar">
+                                        <div class="profile-info">
+                                            <div class="profile-name">Thương Hiệu Của Bạn <i class="fa-solid fa-circle-check verify-badge"></i></div>
+                                            <div class="post-time">Vừa xong • <i class="fa-solid fa-earth-americas"></i></div>
+                                        </div>
+                                        <i class="fa-solid fa-ellipsis post-options"></i>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="post-text" id="fb-text">Nội dung bài viết giả lập của bạn sẽ hiển thị ở đây sau khi bạn nhấn nút tạo bài viết hoặc điền thông tin...</p>
+                                        <div class="post-media-placeholder">
+                                            <i class="fa-regular fa-image"></i>
+                                            <span>Hình ảnh / Video minh họa bài viết</span>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="interactions-count">
+                                            <span class="likes-count"><i class="fa-solid fa-thumbs-up"></i> 142</span>
+                                            <span class="comments-shares">18 bình luận • 5 chia sẻ</span>
+                                        </div>
+                                        <div class="interaction-buttons">
+                                            <button><i class="fa-regular fa-thumbs-up"></i> Thích</button>
+                                            <button><i class="fa-regular fa-comment"></i> Bình luận</button>
+                                            <button><i class="fa-regular fa-share-square"></i> Chia sẻ</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: History & Drafts -->
+                <div class="tab-content" id="tab-history">
+                    <div class="history-controls">
+                        <input type="text" id="search-history" class="form-control" placeholder="Tìm kiếm bài viết đã lưu...">
+                        <button id="btn-clear-history" class="btn btn-danger-outline"><i class="fa-regular fa-trash-can"></i> Xóa hết</button>
+                    </div>
+                    <div class="history-list" id="history-items-container">
+                        <!-- History Items go here dynamically -->
+                        <div class="empty-history">
+                            <i class="fa-solid fa-box-open"></i>
+                            <p>Chưa có lịch sử tạo bài viết. Các bài viết đã tạo thành công sẽ tự động lưu lại đây.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- API Settings Modal -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-key"></i> Cấu hình API AI</h3>
+                <button class="btn-close-modal" id="btn-close-settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Khóa API sẽ được lưu trực tiếp trên trình duyệt cá nhân của bạn (localStorage), không gửi đi bất kỳ server trung gian nào.</p>
+                
+                <div class="form-group">
+                    <label for="select-api-provider">Nhà cung cấp AI</label>
+                    <select id="select-api-provider" class="form-control">
+                        <option value="gemini">Google Gemini AI (Khuyên dùng - Nhanh & Miễn phí/Rẻ)</option>
+                        <option value="openai">OpenAI ChatGPT</option>
+                    </select>
+                </div>
+
+                <!-- Gemini API Box -->
+                <div class="provider-box" id="provider-gemini-box">
+                    <div class="form-group">
+                        <label for="input-gemini-key">Gemini API Key</label>
+                        <input type="password" id="input-gemini-key" class="form-control" placeholder="AIzaSy...">
+                        <p class="form-help">Bạn có thể lấy key miễn phí tại <a href="https://aistudio.google.com/" target="_blank">Google AI Studio <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="select-gemini-model">Model Gemini</label>
+                        <select id="select-gemini-model" class="form-control">
+                            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Nhanh & Tối ưu nhất)</option>
+                            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Thông minh, viết sâu sắc)</option>
+                            <option value="gemini-1.5-flash">Gemini 1.5 Flash (Mẫu cũ ổn định)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- OpenAI API Box -->
+                <div class="provider-box hidden" id="provider-openai-box">
+                    <div class="form-group">
+                        <label for="input-openai-key">OpenAI API Key</label>
+                        <input type="password" id="input-openai-key" class="form-control" placeholder="sk-proj-...">
+                        <p class="form-help">Bạn cần có tài khoản thanh toán tại <a href="https://platform.openai.com/" target="_blank">OpenAI Platform <i class="fa-solid fa-arrow-up-right-from-square"></i></a></p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="select-openai-model">Model GPT</label>
+                        <select id="select-openai-model" class="form-control">
+                            <option value="gpt-4o-mini">gpt-4o-mini (Tiết kiệm & Nhanh)</option>
+                            <option value="gpt-4o">gpt-4o (Thông minh & Đầy đủ)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="btn-cancel-settings">Hủy</button>
+                <button type="button" class="btn btn-primary" id="btn-save-settings">Lưu Cấu Hình</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert toast notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
